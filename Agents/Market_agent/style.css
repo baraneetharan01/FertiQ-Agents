@@ -1,0 +1,240 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --soil:      #0d1a0f;
+  --soil-mid:  #132016;
+  --soil-card: #1a2e1d;
+  --green:     #4caf50;
+  --green-dim: #2e7d32;
+  --gold:      #f9a825;
+  --gold-dim:  #f57f17;
+  --text:      #e8f5e9;
+  --text-dim:  #a5d6a7;
+  --border:    rgba(76, 175, 80, 0.18);
+  --glow:      0 0 18px rgba(76, 175, 80, 0.25);
+  --radius:    14px;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--soil);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── Three.js Canvas ──────────────────────────────────────── */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── App Shell ────────────────────────────────────────────── */
+#app {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: rgba(13, 26, 15, 0.75);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  margin-bottom: 28px;
+  box-shadow: var(--glow);
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { font-size: 1.8rem; }
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.5px;
+}
+.logo-sub { color: var(--gold); font-weight: 400; font-size: 1rem; }
+
+.header-meta {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Crop Selector ────────────────────────────────────────── */
+.selector-section {
+  margin-bottom: 24px;
+  text-align: center;
+}
+.selector-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.crop-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.pill {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--soil-card);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pill:hover { border-color: var(--green); color: var(--text); }
+.pill.active {
+  background: var(--green-dim);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(76,175,80,0.4);
+}
+
+/* ── Advice Banner ────────────────────────────────────────── */
+.advice-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  background: linear-gradient(135deg, rgba(249,168,37,0.12), rgba(76,175,80,0.08));
+  border: 1px solid rgba(249,168,37,0.3);
+  border-radius: var(--radius);
+  margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(249,168,37,0.1);
+}
+.advice-icon { font-size: 1.5rem; flex-shrink: 0; }
+.advice-text { font-size: 0.95rem; color: var(--gold); line-height: 1.5; }
+
+/* ── Section Title ────────────────────────────────────────── */
+.section-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+  padding-left: 4px;
+  border-left: 3px solid var(--green);
+  padding-left: 10px;
+}
+
+/* ── Price Grid ───────────────────────────────────────────── */
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.price-card {
+  background: var(--soil-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--glow);
+}
+.price-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 28px rgba(76,175,80,0.35);
+}
+.card-mandi {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.card-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.card-unit { font-size: 0.75rem; color: var(--text-dim); margin-left: 4px; }
+.card-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.card-trend.up   { background: rgba(76,175,80,0.15);  color: var(--green); }
+.card-trend.down { background: rgba(229,57,53,0.15);  color: #ef5350; }
+.card-trend.flat { background: rgba(255,255,255,0.07); color: var(--text-dim); }
+
+/* ── Ranking List ─────────────────────────────────────────── */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--soil-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+}
+.rank-badge {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+}
+.rank-badge.gold   { background: rgba(249,168,37,0.2); color: var(--gold); border: 1px solid var(--gold); }
+.rank-badge.silver { background: rgba(189,189,189,0.15); color: #bdbdbd; border: 1px solid #bdbdbd; }
+.rank-badge.bronze { background: rgba(161,136,127,0.15); color: #a1887f; border: 1px solid #a1887f; }
+.rank-badge.other  { background: rgba(255,255,255,0.05); color: var(--text-dim); border: 1px solid var(--border); }
+
+.rank-mandi { flex: 1; font-size: 0.95rem; }
+.rank-price { font-size: 1.1rem; font-weight: 700; color: var(--green); }
+.rank-bar-wrap { flex: 2; height: 6px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+.rank-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--green-dim), var(--green)); transition: width 0.6s ease; }
+
+/* ── Prediction Chart ─────────────────────────────────────── */
+.chart-wrapper {
+  background: var(--soil-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--glow);
+}
+#prediction-chart { width: 100% !important; max-height: 340px; }
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--soil); }
+::-webkit-scrollbar-thumb { background: var(--green-dim); border-radius: 3px; }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .card-price { font-size: 1.6rem; }
+  header { flex-direction: column; gap: 8px; text-align: center; }
+}

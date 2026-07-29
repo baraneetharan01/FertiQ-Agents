@@ -1,0 +1,348 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0a0f0a;
+  color: #e0f0e0;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ── Top Bar ── */
+#topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(5, 20, 5, 0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(80, 200, 80, 0.2);
+}
+
+#topbar h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #7dff7d;
+  letter-spacing: 1px;
+}
+
+#topbar .meta {
+  font-size: 0.75rem;
+  color: #88aa88;
+}
+
+/* ── Left Panel: Current Weather ── */
+#panel-current {
+  position: fixed;
+  top: 70px;
+  left: 20px;
+  z-index: 10;
+  width: 220px;
+  background: rgba(5, 25, 5, 0.8);
+  border: 1px solid rgba(80, 200, 80, 0.25);
+  border-radius: 14px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+}
+
+#panel-current h2 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #5dbb5d;
+  margin-bottom: 14px;
+}
+
+.weather-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(80, 200, 80, 0.1);
+  font-size: 0.82rem;
+}
+
+.weather-stat:last-child {
+  border-bottom: none;
+}
+
+.weather-stat .label {
+  color: #88aa88;
+}
+
+.weather-stat .value {
+  font-weight: 600;
+  color: #b8ffb8;
+}
+
+.big-temp {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #7dff7d;
+  text-align: center;
+  margin: 10px 0 4px;
+  line-height: 1;
+}
+
+.desc {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #88aa88;
+  margin-bottom: 12px;
+}
+
+/* ── Right Panel: Irrigation ── */
+#panel-irrigation {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  z-index: 10;
+  width: 230px;
+  background: rgba(5, 25, 5, 0.8);
+  border: 1px solid rgba(80, 200, 80, 0.25);
+  border-radius: 14px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+}
+
+#panel-irrigation h2 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #5dbb5d;
+  margin-bottom: 14px;
+}
+
+.recommendation-box {
+  background: rgba(80, 200, 80, 0.1);
+  border: 1px solid rgba(80, 200, 80, 0.3);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: #c8ffc8;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* Soil moisture bar */
+.moisture-bar-wrap {
+  margin: 10px 0 6px;
+}
+
+.moisture-bar-wrap .bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #88aa88;
+  margin-bottom: 5px;
+}
+
+.bar-bg {
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2d8a2d, #7dff7d);
+  transition: width 1s ease;
+}
+
+/* ── Bottom Panel: Forecast ── */
+#panel-forecast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  background: rgba(5, 25, 5, 0.8);
+  border: 1px solid rgba(80, 200, 80, 0.25);
+  border-radius: 14px;
+  padding: 14px 18px;
+  backdrop-filter: blur(10px);
+}
+
+.forecast-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 68px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  transition: background 0.2s;
+  cursor: default;
+}
+
+.forecast-day:hover {
+  background: rgba(80, 200, 80, 0.1);
+}
+
+.forecast-day .day-label {
+  font-size: 0.68rem;
+  color: #88aa88;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.forecast-day .day-temp {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #b8ffb8;
+}
+
+.forecast-day .day-rain {
+  font-size: 0.7rem;
+  color: #5dbbdd;
+}
+
+.forecast-day .day-wind {
+  font-size: 0.7rem;
+  color: #aaaacc;
+}
+
+.rain-icon {
+  font-size: 1rem;
+}
+
+/* ── Alerts ── */
+#panel-alerts {
+  position: fixed;
+  bottom: 130px;
+  right: 20px;
+  z-index: 10;
+  width: 230px;
+}
+
+.alert-item {
+  background: rgba(255, 200, 50, 0.1);
+  border: 1px solid rgba(255, 200, 50, 0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: #ffe080;
+  margin-bottom: 6px;
+}
+
+.alert-item.safe {
+  background: rgba(80, 200, 80, 0.08);
+  border-color: rgba(80, 200, 80, 0.2);
+  color: #88cc88;
+}
+
+/* ── Canvas (fixed background) ── */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── City Selector ── */
+#city-selector {
+  position: fixed;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.city-pills {
+  display: flex;
+  gap: 10px;
+}
+
+.pill {
+  padding: 7px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(80, 200, 80, 0.3);
+  background: rgba(5, 25, 5, 0.7);
+  color: #88aa88;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pill:hover { border-color: #4caf50; color: #e0f0e0; }
+.pill.active {
+  background: rgba(45, 138, 45, 0.5);
+  border-color: #4caf50;
+  color: #fff;
+}
+
+/* ── Chart Panel ── */
+#panel-chart {
+  position: fixed;
+  top: 120px;
+  left: 260px;
+  right: 270px;
+  z-index: 10;
+  background: rgba(5, 25, 5, 0.8);
+  border: 1px solid rgba(80, 200, 80, 0.25);
+  border-radius: 14px;
+  padding: 16px;
+  backdrop-filter: blur(10px);
+}
+
+#temp-chart { width: 100% !important; max-height: 220px; }
+
+/* ── Forecast Cards ── */
+.forecast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 72px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: rgba(5, 25, 5, 0.6);
+  border: 1px solid rgba(80, 200, 80, 0.15);
+  font-size: 0.78rem;
+  color: #b8ffb8;
+}
+
+.forecast-day  { font-size: 0.68rem; color: #88aa88; text-transform: uppercase; }
+.forecast-icon { font-size: 1.1rem; }
+.forecast-temp { font-size: 1rem; font-weight: 700; }
+.forecast-detail { font-size: 0.7rem; color: #88aa88; }
+
+/* ── Alert Cards ── */
+.alert-card {
+  background: rgba(255, 200, 50, 0.1);
+  border: 1px solid rgba(255, 200, 50, 0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: #ffe080;
+  margin-bottom: 6px;
+}
+
+.alert-card.safe {
+  background: rgba(80, 200, 80, 0.08);
+  border-color: rgba(80, 200, 80, 0.2);
+  color: #88cc88;
+}

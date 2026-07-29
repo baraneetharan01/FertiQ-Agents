@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FertiQ — Weather Agent</title>
+  <link rel="stylesheet" href="frontend/style.css" />
+</head>
+<body>
+
+  <!-- Three.js canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ── Top Bar ── -->
+  <div id="topbar">
+    <h1>🌿 FertiQ — Smart Agriculture Weather Agent</h1>
+    <span class="meta" id="live-time"></span>
+  </div>
+
+  <!-- City Selector -->
+  <div id="city-selector">
+    <div class="city-pills">
+      <button class="pill active" data-city="Chennai">Chennai</button>
+      <button class="pill" data-city="Tanjavur">Tanjavur</button>
+      <button class="pill" data-city="Trichy">Trichy</button>
+    </div>
+  </div>
+
+  <!-- ── Left: Current Weather ── -->
+  <div id="panel-current">
+    <h2>Current Weather</h2>
+    <div class="big-temp" id="big-temp">--°C</div>
+    <div class="desc" id="cw-desc">--</div>
+    <div class="weather-stat">
+      <span class="label">💧 Humidity</span>
+      <span class="value" id="cw-humidity">--</span>
+    </div>
+    <div class="weather-stat">
+      <span class="label">🔵 Pressure</span>
+      <span class="value" id="cw-pressure">--</span>
+    </div>
+    <div class="weather-stat">
+      <span class="label">💨 Wind</span>
+      <span class="value" id="cw-wind">--</span>
+    </div>
+  </div>
+
+  <!-- ── Right: Irrigation Advice ── -->
+  <div id="panel-irrigation">
+    <h2>Irrigation Advice</h2>
+    <div class="recommendation-box" id="ir-rec">--</div>
+    <div class="weather-stat">
+      <span class="label">🌱 Crop Stage</span>
+      <span class="value" id="ir-stage">--</span>
+    </div>
+    <div class="weather-stat">
+      <span class="label">☀️ ET</span>
+      <span class="value" id="ir-et">--</span>
+    </div>
+    <div class="weather-stat">
+      <span class="label">🌧 Expected Rain</span>
+      <span class="value" id="ir-rain">--</span>
+    </div>
+    <div class="moisture-bar-wrap">
+      <div class="bar-label">
+        <span>Soil Moisture</span>
+        <span id="moisture-val">--</span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="moisture-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Alerts ── -->
+  <div id="panel-alerts">
+    <div id="alerts-grid"></div>
+  </div>
+
+  <!-- ── Bottom: Forecast ── -->
+  <div id="panel-forecast">
+    <div id="forecast-grid" style="display:flex;gap:10px;"></div>
+  </div>
+
+  <!-- Chart canvas (centre) -->
+  <div id="panel-chart">
+    <canvas id="temp-chart"></canvas>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="frontend/main.js"></script>
+</body>
+</html>

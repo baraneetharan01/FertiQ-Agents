@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FertiQ — Market Price Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Three.js Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- App Shell -->
+  <div id="app">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span class="logo-icon">🌾</span>
+        <span class="logo-text">FertiQ <span class="logo-sub">Market Agent</span></span>
+      </div>
+      <div class="header-meta" id="live-time"></div>
+    </header>
+
+    <!-- Crop Selector -->
+    <section class="selector-section">
+      <p class="selector-label">Select Crop</p>
+      <div class="crop-pills" id="crop-pills">
+        <button class="pill active" data-crop="rice">🌾 Rice</button>
+        <button class="pill" data-crop="wheat">🌿 Wheat</button>
+        <button class="pill" data-crop="maize">🌽 Maize</button>
+        <button class="pill" data-crop="soybean">🫘 Soybean</button>
+        <button class="pill" data-crop="pulses">🟤 Pulses</button>
+      </div>
+    </section>
+
+    <!-- Selling Advice Banner -->
+    <section class="advice-banner" id="advice-banner">
+      <div class="advice-icon">💡</div>
+      <div class="advice-text" id="advice-text">Loading advice…</div>
+    </section>
+
+    <!-- Current Prices Grid -->
+    <section class="section-title">Current Mandi Prices</section>
+    <div class="price-grid" id="price-grid"></div>
+
+    <!-- Mandi Comparison -->
+    <section class="section-title">Mandi Ranking</section>
+    <div class="ranking-list" id="ranking-list"></div>
+
+    <!-- 30-Day Prediction Chart -->
+    <section class="section-title">30-Day Price Prediction</section>
+    <div class="chart-wrapper">
+      <canvas id="prediction-chart"></canvas>
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
